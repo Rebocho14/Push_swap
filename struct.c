@@ -26,27 +26,48 @@ t_node	*new_node(int value)
 	return (new);
 }
 
-void	add_back(t_node **lst, t_node *new)
+void	add_front(t_stack *stack, t_node *new)
 {
-	if (!lst || !new)
+	if (!stack || !new)
 		return ;
-	if (*lst == NULL)
+	new ->next = stack ->top;
+	stack ->top = new;
+	stack ->size++;
+}
+
+void	add_back(t_stack *stack, t_node *new)
+{
+	t_node	*node;
+
+	if (!stack || !new)
+		return ;
+	if (!stack ->top)
+		stack ->top = new;
+	else
 	{
-		*lst = new;
-		return ;
+		node = stack ->top;
+		while (node ->next != NULL)
+			node = node ->next;
+		node ->next = new;
 	}
-	new ->next = *lst;
-	*lst = new;
+	stack ->size++;
 }
 
-int	main(void)
-{
-	t_node	*new;
-	t_node	*second;
+// int	main(void)
+// {
+// 	t_stack	*stack;
+// 	t_node	*new;
+// 	t_node	*second;
+// 	t_node	*third;
 
-	new = new_node(123);
-	second = new_node(456);
-	add_back(&second, new);
-	printf("%d", new -> next ->value);
-	return (0);
-}
+// 	new = new_node(123);
+// 	second = new_node(456);
+// 	third = new_node(890);
+// 	stack ->top = second;
+// 	add_front(stack, new);
+// 	add_back(stack, third);
+// 	printf("%d", new -> next ->value);
+// 	printf("\n");
+// 	printf("%d", new -> next -> next ->value);
+// 	return (0);
+// }
