@@ -14,8 +14,9 @@
 //em principio só vamos utilizar esta função depois de fazermos o split, ou seja, depois de garantirmos que em cada argumento está um unico numero
 
 #include <stdio.h>
+#include <push_swap.h>
 
-int	valid_num(char *str)
+int	ver_num(char *str)
 {
 	int			i;
 	long int	num;
@@ -42,8 +43,22 @@ int	valid_num(char *str)
 	return (0);
 }
 
-int	main(int argc, char **argv)
-{
-	printf("%d", valid_num(argv[1]));
-	return (0);
-}
+//ver_double : tem como objetivo, depois de fazermos o atoi, verificar se há numeros repetidos e coloca-los na stack A
+// int	ver_double(t_node stack, int num)
+// {
+	
+// 	while (!stack)
+// 	{
+// 		if (num == stack -> top -> value)
+// 			return (0);
+// 		else
+
+// 			stack -> top ->
+// 	}
+// }
+
+// int	main(int argc, char **argv)
+// {
+// 	printf("%d", ver_num(argv[1]));
+// 	return (0);
+// }
