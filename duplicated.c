@@ -1,11 +1,11 @@
 #include "push_swap.h"
 // recebe a stack e depois percorre a stack verificando se algum valor é igual ao outro 
-int	duplicated(t_stack *stack)
+int	duplicated(t_node *node)
 {
 	t_node	*current;
 	t_node	*checker;
 
-	current = stack->top;
+	current = node;
 	while (current)
 	{
 		checker = current->next;
