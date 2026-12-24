@@ -20,6 +20,6 @@ int		ver_num(char *str);
 t_node	*new_node(int value);
 void	add_front(t_stack *stack, t_node *new);
 void	add_back(t_stack *stack, t_node *new);
-int		duplicated(t_stack *stack);
+int		duplicated(t_node *node);
 
 #endif
