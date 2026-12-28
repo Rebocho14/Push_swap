@@ -45,6 +45,31 @@ int	ver_num(char *str)
 	return (1);
 }
 
+int	ft_atoi(const char *nptr)
+{
+	int	i;
+	int	c;
+	int	size;
+
+	i = 0;
+	c = 0;
+	size = 1;
+	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
+		i++;
+	if (nptr[i] == '+' || nptr[i] == '-')
+	{
+		if (nptr[i] == '-')
+			size = -1;
+		i++;
+	}
+	while (nptr[i] >= '0' && nptr[i] <= '9')
+	{
+		c = (c * 10) + (nptr[i] - '0');
+		i++;
+	}
+	return (c * size);
+}
+
 // int	main(int argc, char **argv)
 // {
 // 	printf("%d", ver_num(argv[1]));

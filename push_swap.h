@@ -29,10 +29,21 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
-int		ver_num(char *str);
-t_node	*new_node(int value);
-void	add_front(t_stack *stack, t_node *new);
-void	add_back(t_stack *stack, t_node *new);
-int		duplicated(t_node *node);
+int			ver_num(char *str);
+t_node		*new_node(int value);
+void		add_front(t_stack *stack, t_node *new);
+void		add_back(t_stack *stack, t_node *new);
+int			duplicated(t_node *node);
+int			ft_atoi(const char *nptr);
+static int	count_words(char const *s, char c);
+static int	count_letters(char const *s, char c, int word);
+static int	first_position(char const *s, char c, int word);
+static void	ft_free_split(char **ptr, int words);
+char		**ft_split(char const *s, char c);
+void		free_split(char **str);
+char		*ft_substr(char const *s, unsigned int start, size_t len);
+size_t		ft_strlen(const char *str);
+int			init_stack(t_stack *stack, int argc, char **argv);
+
 
 #endif
