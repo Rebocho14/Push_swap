@@ -22,40 +22,28 @@ int	ver_num(char *str)
 	long int	num;
 	int			size;
 
+	if (!str || !str[0])
+		return (0);
 	i = 0;
 	num = 0;
 	size = 1;
-	if ((str[i] == '-' || str[i] == '+') && str[i + 1] != '\0')
-	{
-		if (str[i] == '-')
-			size = -1;
+	if (str[i] == '-')
+		size = -1;
+	if (str[i] == '-' || str[i] == '+')
 		i++;
-	}
+	if (!str[i])
+		return (0);
 	while (str[i] != '\0')
 	{
 		if (!(str[i] >= '0' && str[i] <= '9'))
 			return (0);
 		num = (num * 10) + (str[i] - '0');
+		if (!(num * size >= -2147483648 && num * size <= 2147483647))
+			return (0);
 		i++;
 	}
-	if (num * size >= -2147483648 && num * size <= 2147483647)
-		return (1);
-	return (0);
+	return (1);
 }
-
-//ver_double : tem como objetivo, depois de fazermos o atoi, verificar se há numeros repetidos e coloca-los na stack A
-// int	ver_double(t_stack *stack, int num)
-// {
-// 	t_node	*start;
-
-// 	start = stack ->top;
-// 	while (start ->next != '\0')
-// 	{
-// 		if (num == start ->value)
-// 			return (0);
-// 		start = start ->next;
-// 	}
-// }
 
 // int	main(int argc, char **argv)
 // {

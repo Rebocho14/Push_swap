@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   duplicated.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: insantia <insantia@student.42lisboa.com>   #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-28 14:15:25 by insantia          #+#    #+#             */
+/*   Updated: 2026-12-28 14:15:25 by insantia         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 // recebe a stack e depois percorre a stack verificando se algum valor é igual ao outro 
 int	duplicated(t_node *node)
