@@ -45,5 +45,6 @@ char		*ft_substr(char const *s, unsigned int start, size_t len);
 size_t		ft_strlen(const char *str);
 int			init_stack(t_stack *stack, int argc, char **argv);
 void		free_stack(t_stack	*stack);
+void		atribute_index(t_stack *stack);
 
 #endif
