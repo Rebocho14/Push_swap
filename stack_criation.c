@@ -16,49 +16,52 @@ int	init_stack(t_stack *stack, int argc, char **argv)
 {
 	t_node	*node;
 	char	**str;
-	int		num;
-	int		i;
-	int		j;
+	int		ints[3];
 
-	stack ->top = NULL;
-	stack ->size = 0;
-	i = 1;
-	if (argc >= 1)
+	ints[0] = 0;
+	while (++ints[0] < argc)
 	{
-		while (i < argc)
+		str = ft_split(argv[ints[0]], ' ');
+		if (!str || !str[0])
+			return (free_split(str), 0);
+		ints[1] = -1;
+		while (str[++ints[1]])
 		{
-			str = ft_split(argv[i], ' ');
-			 if (!str || !str[0])
-			 {
-				free_split(str);
-				return (0);
-			 }
-			j = 0;
-			while (str[j])
-			{
-				if (ver_num(str[j]) == 0)
-				{
-					free_split(str);
-					return (0);
-				}
-				num = ft_atoi(str[j]);
-				node = new_node(num);
-				if (!node)
-				{
-					free_split(str);
-					return (0);
-				}
-				add_back(stack, node);
-				j++;
-			}
-			free_split(str);
-			i++;
+			if (ver_num(str[ints[1]]) == 0)
+				return (free_split(str), 0);
+			ints[2] = ft_atoi(str[ints[1]]);
+			node = new_node(ints[2]);
+			if (!node)
+				return (free_split(str), 0);
+			add_back(stack, node);
 		}
 	}
 	if (duplicated(stack ->top) == 1)
-		return (0);
-	return (1);
+		return (free_split(str), 0);
+	return (free_split(str), 1);
 }
+
+// double	disorder(t_stack *stack)
+// {
+// 	t_node	*node;
+// 	t_node	*node2;
+// 	int		mistakes;
+// 	int		total_pairs;
+
+// 	mistakes = 0;
+// 	total_pairs = 0;
+// 	node = stack ->top;
+// 	while (node)
+// 	{
+// 		node2 = node ->next;
+// 		while (node2)
+// 		{
+// 			total_pairs += 1;
+
+// 		}
+// 	}
+
+// }
 
 // int	main(int argc, char **argv)
 // {
