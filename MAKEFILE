@@ -1,8 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   MAKEFILE                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: insantia <insantia@student.42lisboa.com>   #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-29 15:47:07 by insantia          #+#    #+#             */
+/*   Updated: 2026-12-29 15:47:07 by insantia         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+//consegues colocar o caminho do printf, não percebi muito bem como é que se faz, mas é para conseguirmos utilizar nos outros ficheiros
 NAME = push_swap
 
 CFLAGS = -Wall -Werror -Wextra
 
-SRC =   
+SRC = printf/
 		
 OBJ = $(SRC:.c=.o)
 all: $(NAME)

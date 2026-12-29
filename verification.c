@@ -44,6 +44,25 @@ int	ver_num(char *str)
 	}
 	return (1);
 }
+int	duplicated(t_node *node)
+{
+	t_node	*current;
+	t_node	*checker;
+
+	current = node;
+	while (current)
+	{
+		checker = current->next;
+		while (checker)
+		{
+			if (current->value == checker->value)
+				return (1);
+			checker = checker->next;
+		}
+		current = current->next;
+	}
+	return (0);
+}
 
 int	ft_atoi(const char *nptr)
 {

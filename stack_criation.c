@@ -40,7 +40,29 @@ int	init_stack(t_stack *stack, int argc, char **argv)
 		return (free_split(str), 0);
 	return (free_split(str), 1);
 }
+void	atribute_index(t_stack *stack)
+{
+	t_node	*node;
+	t_node	*checker;
+	int		ind;
 
+	if (!stack)
+		return ;
+	node = stack ->top;
+	while (node)
+	{
+		checker = stack ->top;
+		ind = 0;
+		while (checker)
+		{
+			if (checker ->value < node ->value)
+				ind++;
+			checker= checker ->next;
+		}
+		node ->i = ind;
+		node = node ->next;
+	}
+}
 double	disorder(t_stack *stack)
 {
 	t_node	*node;

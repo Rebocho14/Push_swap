@@ -12,11 +12,10 @@
 
 #include "push_swap.h"
 
-void	swap(t_stack *stack)
+void	swap(t_stack *stack, char c)
 {
 	t_node	*node;
 	t_node	*node1;
-	t_node	*prov;
 	t_node	*node2;
 
 	if (!stack || !stack ->top || !stack ->top->next)
@@ -27,7 +26,10 @@ void	swap(t_stack *stack)
 	stack ->top = node1;
 	node1 ->next = node;
 	node ->next = node2;
+	if (c == 'a' || c == 'b')
+		ft_printf("s%c\n", c);
 }
+
 
 // int	main(void)
 // {
@@ -60,7 +62,7 @@ void	swap(t_stack *stack)
 // 	printf("\n");
 // 	printf("%d", node ->next ->next ->next->next->value);
 // 	printf("\n");
-// 	swap(&stack);
+// 	swap(&stack, 'b');
 // 	printf("\n");
 // 	printf("%d", stack.top ->value);
 // 	printf("\n");
