@@ -29,6 +29,12 @@ void	swap(t_stack *stack, char c)
 	if (c == 'a' || c == 'b')
 		ft_printf("s%c\n", c);
 }
+void	ss(t_stack *a, t_stack *b)
+{
+	swap(a, '\0');
+	swap(b, '\0');
+	ft_printf("ss\n");
+}
 
 
 // int	main(void)
