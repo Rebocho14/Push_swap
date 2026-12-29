@@ -41,44 +41,59 @@ int	init_stack(t_stack *stack, int argc, char **argv)
 	return (free_split(str), 1);
 }
 
-// double	disorder(t_stack *stack)
-// {
-// 	t_node	*node;
-// 	t_node	*node2;
-// 	int		mistakes;
-// 	int		total_pairs;
+double	disorder(t_stack *stack)
+{
+	t_node	*node;
+	t_node	*node2;
+	double		mistakes;
+	double		total_pairs;
 
-// 	mistakes = 0;
-// 	total_pairs = 0;
-// 	node = stack ->top;
-// 	while (node)
-// 	{
-// 		node2 = node ->next;
-// 		while (node2)
-// 		{
-// 			total_pairs += 1;
+	if (!stack)
+		return (0);
+	mistakes = 0;
+	total_pairs = 0;
+	node = stack ->top;
+	while (node)
+	{
+		node2 = node ->next;
+		while (node2)
+		{
+			total_pairs += 1;
+			if (node->value > node2->value)
+				mistakes += 1;
+			node2 = node2 ->next;
+		}
+		node = node ->next;
+	}
+	if (total_pairs == 0)
+		return (0);
+	return (mistakes/total_pairs);
+}
 
-// 		}
-// 	}
 
-// }
-
-// int	main(int argc, char **argv)
+// int	main(void)
 // {
 // 	t_stack	stack;
 // 	t_node	*node;
-// 	int	num;
+// 	t_node	*node1;
+// 	t_node	*node2;
 
 // 	stack.top = NULL;
 // 	stack.size = 0;
-// 	num = init_stack(&stack, argc, argv);
-// 	node = stack.top;
-// 	while (node)
-// 	{
-// 		printf("%d ", node ->value);
-// 		node = node ->next;
-// 	}
+// 	node = new_node(5);
+// 	node1 = new_node(4);
+// 	node2 = new_node(10);
+// 	add_back(&stack, node);
+// 	add_back(&stack, node1);
+// 	add_back(&stack, node2);
+// 	printf("%d", node ->value);
 // 	printf("\n");
-// 	printf("%i", num);
+// 	printf("%d", node ->next->value);
+// 	printf("\n");
+// 	printf("%d", node ->next->next->value);
+// 	printf("\n");
+// 	printf("%d", stack.size);
+// 	printf("\n");
+// 	printf("%f", disorder(&stack));
 // 	return (0);
 // }
