@@ -40,6 +40,7 @@ int	init_stack(t_stack *stack, int argc, char **argv)
 		return (free_split(str), 0);
 	return (free_split(str), 1);
 }
+
 void	atribute_index(t_stack *stack)
 {
 	t_node	*node;
@@ -57,16 +58,17 @@ void	atribute_index(t_stack *stack)
 		{
 			if (checker ->value < node ->value)
 				ind++;
-			checker= checker ->next;
+			checker = checker ->next;
 		}
 		node ->i = ind;
 		node = node ->next;
 	}
 }
+
 double	disorder(t_stack *stack)
 {
-	t_node	*node;
-	t_node	*node2;
+	t_node		*node;
+	t_node		*node2;
 	double		mistakes;
 	double		total_pairs;
 
@@ -89,9 +91,8 @@ double	disorder(t_stack *stack)
 	}
 	if (total_pairs == 0)
 		return (0);
-	return (mistakes/total_pairs);
+	return (mistakes / total_pairs);
 }
-
 
 // int	main(void)
 // {

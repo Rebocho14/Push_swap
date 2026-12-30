@@ -44,6 +44,7 @@ int	ver_num(char *str)
 	}
 	return (1);
 }
+
 int	duplicated(t_node *node)
 {
 	t_node	*current;

@@ -14,7 +14,7 @@
 
 void	free_split(char **str)
 {
-	int i;
+	int	i;
 
 	if (!str)
 		return ;
