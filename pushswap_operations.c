@@ -40,6 +40,8 @@ void	push(t_stack *src, t_stack *dst, char c)
 	t_node	*node;
 	t_node	*node1;
 
+	if (!src ->top || !src || !dst)
+		return ;
 	node = src->top;
 	src ->top = src ->top ->next;
 	node1 = dst ->top;
