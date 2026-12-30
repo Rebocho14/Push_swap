@@ -49,9 +49,13 @@ int			init_stack(t_stack *stack, int argc, char **argv);
 void		free_stack(t_stack	*stack);
 void		atribute_index(t_stack *stack);
 void		swap(t_stack *stack, char c);
+void		push(t_stack *src, t_stack *dst, char c);
 void		rotate(t_stack	*stack, char c);
 void		rr(t_stack *a, t_stack *b);
 void		reverse_rotate(t_stack	*stack, char c);
 void		rrr(t_stack *a, t_stack *b);
+void		selection_sort(t_stack *a, t_stack *b);
+void		selection_sort(t_stack *a, t_stack *b);
+
 
 #endif

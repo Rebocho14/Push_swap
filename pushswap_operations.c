@@ -52,7 +52,7 @@ void	push(t_stack *src, t_stack *dst, char c)
 	src ->size--;
 	dst ->size++;
 	if (c == 'a' || c == 'b')
-		ft_printf("%c", c);
+		ft_printf("%c\n", c);
 }
 
 // int	main(void)
