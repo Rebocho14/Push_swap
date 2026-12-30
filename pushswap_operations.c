@@ -35,49 +35,82 @@ void	ss(t_stack *a, t_stack *b)
 	swap(b, '\0');
 	ft_printf("ss\n");
 }
+void	push(t_stack *src, t_stack *dst, char c)
+{
+	t_node	*node;
+	t_node	*node1;
+
+	node = src->top;
+	src ->top = src ->top ->next;
+	node1 = dst ->top;
+	dst ->top = node;
+	node ->next = node1;
+	src ->size--;
+	dst ->size++;
+	if (c == 'a' || c == 'b')
+		ft_printf("%c", c);
+}
 
 
 // int	main(void)
 // {
 // 	t_stack	stack;
+// 	t_stack	stack1;
 // 	t_node	*node;
 // 	t_node	*node1;
 // 	t_node	*node2;
 // 	t_node	*node3;
 // 	t_node	*node4;
+// 	t_node	*node5;
 
 // 	stack.top = NULL;
 // 	stack.size = 0;
+// 	stack1.top = NULL;
+// 	stack1.size = 0;
 // 	node = new_node(12);
 // 	node1 = new_node(23);
 // 	node2 = new_node(34);
 // 	node3 = new_node(45);
 // 	node4 = new_node(56);
+// 	node5 = new_node(67);
 // 	add_back(&stack, node);
 // 	add_back(&stack, node1);
 // 	add_back(&stack, node2);
-// 	add_back(&stack, node3);
-// 	add_back(&stack, node4);
+// 	add_back(&stack1, node3);
+// 	add_back(&stack1, node4);
+// 	add_back(&stack1, node5);
 // 	printf("%d", node ->value);
 // 	printf("\n");
 // 	printf("%d", node ->next ->value);
 // 	printf("\n");
 // 	printf("%d", node ->next ->next ->value);
 // 	printf("\n");
-// 	printf("%d", node ->next ->next ->next->value);
 // 	printf("\n");
-// 	printf("%d", node ->next ->next ->next->next->value);
+// 	printf("%d", node3 ->value);
 // 	printf("\n");
-// 	swap(&stack, 'b');
+// 	printf("%d", node3 ->next ->value);
+// 	printf("\n");
+// 	printf("%d", node3 ->next ->next ->value);
+// 	printf("\n");
+// 	push(&stack, &stack1, 'a');
+// 	printf("\n");
 // 	printf("\n");
 // 	printf("%d", stack.top ->value);
 // 	printf("\n");
 // 	printf("%d", stack.top ->next ->value);
 // 	printf("\n");
-// 	printf("%d", stack.top ->next ->next ->value);
 // 	printf("\n");
-// 	printf("%d", stack.top ->next ->next ->next->value);
+// 	printf("%d", stack1.top ->value);
 // 	printf("\n");
-// 	printf("%d", stack.top ->next ->next ->next->next->value);
+// 	printf("%d", stack1.top ->next ->value);
+// 	printf("\n");
+// 	printf("%d", stack1.top ->next ->next ->value);
+// 	printf("\n");
+// 	printf("%d", stack1.top ->next ->next ->next ->value);
+// 	printf("\n");
+// 	printf("\n");
+// 	printf("%d", stack.size);
+// 	printf("\n");
+// 	printf("%d", stack1.size);
 // 	return (0);
 // }
