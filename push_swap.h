@@ -52,5 +52,6 @@ void		swap(t_stack *stack, char c);
 void		rotate(t_stack	*stack, char c);
 void		rr(t_stack *a, t_stack *b);
 void		reverse_rotate(t_stack	*stack, char c);
+void		rrr(t_stack *a, t_stack *b);
 
 #endif

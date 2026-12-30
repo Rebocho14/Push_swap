@@ -49,10 +49,17 @@ void	reverse_rotate(t_stack	*stack, char c)
 		ft_printf("r%c\n", c);
 }
 
+void	rrr(t_stack *a, t_stack *b)
+{
+	reverse_rotate(a, '\0');
+	reverse_rotate(b, '\0');
+	ft_printf("rrr\n");
+}
+
 // int	main(void)
 // {
 // 	t_stack	stack;
-// // 	t_stack	stack1;
+// 	t_stack	stack1;
 // 	t_node	*node;
 // 	t_node	*node1;
 // 	t_node	*node2;
@@ -62,8 +69,8 @@ void	reverse_rotate(t_stack	*stack, char c)
 
 // 	stack.top = NULL;
 // 	stack.size = 0;
-// // 	stack1.top = NULL;
-// // 	stack1.size = 0;
+// 	stack1.top = NULL;
+// 	stack1.size = 0;
 // 	node = new_node(12);
 // 	node1 = new_node(23);
 // 	node2 = new_node(34);
@@ -73,30 +80,30 @@ void	reverse_rotate(t_stack	*stack, char c)
 // 	add_back(&stack, node);
 // 	add_back(&stack, node1);
 // 	add_back(&stack, node2);
-// 	add_back(&stack, node3);
-// 	add_back(&stack, node4);
-// 	add_back(&stack, node5);
+// 	add_back(&stack1, node3);
+// 	add_back(&stack1, node4);
+// 	add_back(&stack1, node5);
 // 	printf("%d", node ->value);
 // 	printf("\n");
 // 	printf("%d", node ->next ->value);
 // 	printf("\n");
 // 	printf("%d", node ->next ->next ->value);
 // 	printf("\n");
-// 	printf("%d", node ->next ->next ->next ->value);
+// 	// printf("%d", node ->next ->next ->next ->value);
+// 	// printf("\n");
+// 	// printf("%d", node ->next ->next ->next ->next ->value);
+// 	// printf("\n");
+// 	// printf("%d", node ->next ->next ->next ->next ->next ->value);
 // 	printf("\n");
-// 	printf("%d", node ->next ->next ->next ->next ->value);
+// // 	printf("\n");
+// 	printf("%d", node3 ->value);
 // 	printf("\n");
-// 	printf("%d", node ->next ->next ->next ->next ->next ->value);
+// 	printf("%d", node3 ->next ->value);
 // 	printf("\n");
-// // 	printf("\n");
-// // 	printf("%d", node3 ->value);
-// // 	printf("\n");
-// // 	printf("%d", node3 ->next ->value);
-// // 	printf("\n");
-// // 	printf("%d", node3 ->next ->next ->value);
-// // 	printf("\n");
-// // 	printf("\n");
-// 	reverse_rotate(&stack, 'a');
+// 	printf("%d", node3 ->next ->next ->value);
+// 	printf("\n");
+// 	printf("\n");
+// 	rrr(&stack, &stack1);
 // 	printf("\n");
 // 	printf("%d", stack.top ->value);
 // 	printf("\n");
@@ -104,24 +111,24 @@ void	reverse_rotate(t_stack	*stack, char c)
 // 	printf("\n");
 // 	printf("%d", stack.top ->next ->next ->value);
 // 	printf("\n");
-// 	printf("%d", stack.top ->next ->next ->next ->value);
+// 	// printf("%d", stack.top ->next ->next ->next ->value);
+// 	// printf("\n");
+// 	// printf("%d", stack.top ->next ->next ->next ->next ->value);
+// 	// printf("\n");
+// 	// printf("%d", stack.top ->next ->next ->next ->next ->next ->value);
 // 	printf("\n");
-// 	printf("%d", stack.top ->next ->next ->next ->next ->value);
 // 	printf("\n");
-// 	printf("%d", stack.top ->next ->next ->next ->next ->next ->value);
-// // 	printf("\n");
-// // 	printf("\n");
-// // 	printf("%d", stack1.top ->value);
-// // 	printf("\n");
-// // 	printf("%d", stack1.top ->next ->value);
-// // 	printf("\n");
-// // 	printf("%d", stack1.top ->next ->next ->value);
-// // 	printf("\n");
-// // 	printf("%d", stack1.top ->next ->next ->next ->value);
-// // 	printf("\n");
-// // 	printf("\n");
-// // 	printf("%d", stack.size);
-// // 	printf("\n");
-// // 	printf("%d", stack1.size);
+// 	printf("%d", stack1.top ->value);
+// 	printf("\n");
+// 	printf("%d", stack1.top ->next ->value);
+// 	printf("\n");
+// 	printf("%d", stack1.top ->next ->next ->value);
+// 	printf("\n");
+// 	printf("%d", stack1.top ->next ->next ->next ->value);
+// 	printf("\n");
+// 	printf("\n");
+// 	printf("%d", stack.size);
+// 	printf("\n");
+// 	printf("%d", stack1.size);
 // 	return (0);
 // }
