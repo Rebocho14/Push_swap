@@ -55,29 +55,6 @@ void	push(t_stack *src, t_stack *dst, char c)
 		ft_printf("%c", c);
 }
 
-void	rotate(t_stack	*stack, char c)
-{
-	t_node	*node;
-	t_node	*node1;
-
-	node = stack ->top;
-	node1 = stack ->top ->next;
-	while (node ->next)
-		node = node ->next;
-	node ->next = stack ->top;
-	node ->next ->next = NULL;
-	stack ->top = node1;
-	if (c == 'a' || c == 'b')
-		ft_printf("r%c\n", c);
-}
-
-void	rr(t_stack *a, t_stack *b)
-{
-	rotate(a, '\0');
-	rotate(b, '\0');
-	ft_printf("rr\n");
-}
-
 // int	main(void)
 // {
 // 	t_stack	stack;
