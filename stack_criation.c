@@ -41,57 +41,31 @@ int	init_stack(t_stack *stack, int argc, char **argv)
 	return (free_split(str), 1);
 }
 
-void	atribute_index(t_stack *stack)
+void	add_back(t_stack *stack, t_node *new)
 {
 	t_node	*node;
-	t_node	*checker;
-	int		ind;
 
-	if (!stack)
+	if (!stack || !new)
 		return ;
-	node = stack ->top;
-	while (node)
+	if (!stack ->top)
+		stack ->top = new;
+	else
 	{
-		checker = stack ->top;
-		ind = 0;
-		while (checker)
-		{
-			if (checker ->value < node ->value)
-				ind++;
-			checker = checker ->next;
-		}
-		node ->i = ind;
-		node = node ->next;
+		node = stack ->top;
+		while (node ->next != NULL)
+			node = node ->next;
+		node ->next = new;
 	}
+	stack ->size++;
 }
 
-double	disorder(t_stack *stack)
+void	add_front(t_stack *stack, t_node *new)
 {
-	t_node		*node;
-	t_node		*node2;
-	double		mistakes;
-	double		total_pairs;
-
-	if (!stack)
-		return (0);
-	mistakes = 0;
-	total_pairs = 0;
-	node = stack ->top;
-	while (node)
-	{
-		node2 = node ->next;
-		while (node2)
-		{
-			total_pairs += 1;
-			if (node->value > node2->value)
-				mistakes += 1;
-			node2 = node2 ->next;
-		}
-		node = node ->next;
-	}
-	if (total_pairs == 0)
-		return (0);
-	return (mistakes / total_pairs);
+	if (!stack || !new)
+		return ;
+	new ->next = stack ->top;
+	stack ->top = new;
+	stack ->size++;
 }
 
 // int	main(void)
